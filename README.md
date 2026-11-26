@@ -1,10 +1,12 @@
-# 🤖 Arduino & ESP32 Projects
+# 🏢 IoT Smart Office
 
 ![Arduino](https://img.shields.io/badge/Arduino-00878F?style=flat-square&logo=arduino&logoColor=white)
 ![ESP32](https://img.shields.io/badge/ESP32-E7352C?style=flat-square&logo=espressif&logoColor=white)
 ![C++](https://img.shields.io/badge/C++-00599C?style=flat-square&logo=cplusplus&logoColor=white)
 
-A collection of hardware projects I built with **Arduino and ESP32**: an RFID + fingerprint access system, a Wi-Fi garage door, an ESP32-CAM security camera, a remote-controlled car and some Wi-Fi/servo experiments. 🔌⚡
+A smart office prototype built with **Arduino and ESP32**: **RFID + fingerprint access control** for two offices, automatic cooling, a **Wi-Fi garage door** and an **ESP32-CAM security camera**. 🔌⚡
+
+The repo also keeps the smaller builds and experiments that led up to it, like a remote-controlled car and some Wi-Fi/servo tests.
 
 This is where I got to take code off the screen and make it move things in the real world.
 
