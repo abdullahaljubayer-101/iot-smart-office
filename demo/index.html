@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Office demo</title>
+<meta name="description" content="Try the smart office: cards, a fingerprint lock, cooling, a garage door, a camera and a car.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23234'/><path d='M9 26V7h14v19' fill='none' stroke='%23f4c542' stroke-width='3'/><circle cx='18.500' cy='17' r='2' fill='%23f4c542'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header>
+<h1>Smart Office</h1>
+<p>A simulated office that follows the same rules as our Arduino code. Try a card, a finger, or take the car for a drive.</p>
+</header>
+
+<div class="plan">
+<svg id="plan" viewBox="0 0 900 520" role="img" aria-label="Floor plan with two offices, a hall, a garage and a yard">
+<rect width="900" height="520" class="yard"/>
+<g class="floor">
+<rect x="30" y="30" width="230" height="200" class="room" id="room1"/>
+<rect x="270" y="30" width="230" height="200" class="room" id="room2"/>
+<rect x="30" y="240" width="470" height="110" class="hall"/>
+<rect x="540" y="30" width="330" height="200" class="garage"/>
+</g>
+<g class="furniture">
+<rect x="50" y="50" width="100" height="42" rx="4"/><circle cx="100" cy="112" r="14"/><rect x="198" y="50" width="42" height="80" rx="4"/>
+<rect x="380" y="50" width="100" height="42" rx="4"/><circle cx="430" cy="112" r="14"/><rect x="290" y="50" width="42" height="80" rx="4"/>
+<rect x="60" y="308" width="110" height="26" rx="4"/>
+</g>
+<path class="wall" d="M30 235V25H505V235M265 25V235M25 235H115M175 235H355M415 235H505M30 230V355M505 230V355M25 350H235M295 350H510M540 235V25H870V235"/>
+<g class="door" id="door1" style="--hinge: 115px 235px"><path d="M115 235H175"/></g>
+<g class="door" id="door2" style="--hinge: 355px 235px"><path d="M355 235H415"/></g>
+<g class="door" id="door3" style="--hinge: 235px 350px"><path d="M235 350H295"/></g>
+<path id="garageDoor" d="M540 235H870"/>
+<g class="fan" transform="translate(462 295)"><circle r="24"/><g id="blades"><path d="M0 0C-8-8-6-18 0-19 6-18 8-8 0 0z"/><path d="M0 0C-8-8-6-18 0-19 6-18 8-8 0 0z" transform="rotate(120)"/><path d="M0 0C-8-8-6-18 0-19 6-18 8-8 0 0z" transform="rotate(240)"/></g></g>
+<path class="view" d="M876 256L640 330V508H884z"/>
+<g class="camera"><rect x="866" y="238" width="24" height="16" rx="3"/><circle cx="870" cy="256" r="5"/></g>
+<g class="labels"><text x="145" y="180">Office 1</text><text x="385" y="180">Office 2</text><text x="265" y="290">Hall</text><text x="705" y="62">Garage</text></g>
+<g id="car"><rect x="-30" y="-19" width="60" height="38" rx="9"/><rect x="2" y="-14" width="14" height="28" rx="3" class="window"/><g class="wheels"><rect x="-24" y="-24" width="16" height="6"/><rect x="10" y="-24" width="16" height="6"/><rect x="-24" y="18" width="16" height="6"/><rect x="10" y="18" width="16" height="6"/></g></g>
+</svg>
+</div>
+<p id="message" aria-live="polite">Everything is locked.</p>
+
+<div class="controls">
+<section>
+<h2>Card reader</h2>
+<div class="row"><button data-card="1">Office 1 card</button><button data-card="2">Office 2 card</button><button data-card="0">Unknown card</button></div>
+</section>
+<section>
+<h2>Fingerprint lock</h2>
+<div class="row"><button data-finger="known">Saved finger</button><button data-finger="unknown">Unknown finger</button></div>
+</section>
+<section>
+<h2>Garage door</h2>
+<div class="row"><button data-garage="open">Open</button><button data-garage="close">Close</button></div>
+</section>
+<section>
+<h2><label for="temperature">Temperature</label> <output id="temperatureValue" for="temperature">23 °C</output></h2>
+<input id="temperature" type="range" min="16" max="36" value="23">
+<p class="hint">The cooling starts at 26 °C.</p>
+</section>
+<section>
+<h2>Car</h2>
+<div class="pad"><button data-drive="F">Forward</button><button data-drive="L">Left</button><button data-drive="T">Stop</button><button data-drive="R">Right</button><button data-drive="B">Back</button></div>
+<p class="hint">Arrow keys work too. Space stops the car.</p>
+</section>
+<section>
+<h2>Security camera</h2>
+<svg id="camera" viewBox="640 252 244 256" role="img" aria-label="What the camera sees"><rect x="640" y="252" width="244" height="256" class="yard"/><path d="M640 252h230" class="cameraWall"/><use href="#car"/><rect x="640" y="252" width="244" height="256" id="dark"/><text x="652" y="276" id="clock"></text></svg>
+<div class="row"><button id="light" aria-pressed="false">Light on</button></div>
+</section>
+</div>
+<footer>Made by Abdullah Al Jubayer, Tansim Zannat Ridita, Manzil Mahim and Fahad Bin Romel. <a href="https://github.com/abdullahaljubayer-101/iot-smart-office">See the code</a></footer>
+</main>
+<script src="office.js"></script>
+</body>
+</html>

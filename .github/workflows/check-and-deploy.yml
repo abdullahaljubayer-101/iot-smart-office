@@ -1,0 +1,56 @@
+name: Check the code and publish the demo
+
+on:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: cmp access-control/fingerprint.h fingerprint-manager/fingerprint.h
+      - name: Use the example settings
+        run: |
+          cp access-control/cards.example.h access-control/cards.h
+          for folder in garage-door security-camera experiments/wifi-led-servo; do
+            cp $folder/wifi_settings.example.h $folder/wifi_settings.h
+          done
+      - uses: arduino/setup-arduino-cli@v2
+      - name: Install the boards and libraries
+        run: |
+          arduino-cli config init --additional-urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          arduino-cli core update-index
+          arduino-cli core install arduino:avr esp32:esp32
+          arduino-cli lib install "DHT sensor library" MFRC522 "Adafruit Fingerprint Sensor Library" ESP32Servo
+      - name: Compile the Arduino sketches
+        run: |
+          arduino-cli compile --warnings all -b arduino:avr:uno access-control
+          arduino-cli compile --warnings all -b arduino:avr:uno car
+          arduino-cli compile --warnings all -b arduino:avr:leonardo car
+      - name: Compile the ESP32 sketches
+        run: |
+          for sketch in fingerprint-manager door-relay garage-door experiments/servo-angle experiments/wifi-led-servo; do
+            arduino-cli compile --warnings all -b esp32:esp32:esp32 $sketch
+          done
+          arduino-cli compile --warnings all -b esp32:esp32:esp32cam security-camera
+
+  demo:
+    needs: compile
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: demo
+      - id: pages
+        uses: actions/deploy-pages@v5

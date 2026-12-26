@@ -1,7 +1,8 @@
-# Build output
-build/
+# Your Wi-Fi passwords and card numbers
+wifi_settings.h
+cards.h
 
 # OS / editor files
 .DS_Store
-Thumbs.db
 .vscode/
+build/

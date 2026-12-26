@@ -1,54 +1,84 @@
 # 🏢 IoT Smart Office
 
-![Arduino](https://img.shields.io/badge/Arduino-00878F?style=flat-square&logo=arduino&logoColor=white)
-![ESP32](https://img.shields.io/badge/ESP32-E7352C?style=flat-square&logo=espressif&logoColor=white)
-![C++](https://img.shields.io/badge/C++-00599C?style=flat-square&logo=cplusplus&logoColor=white)
+<p>
+  <img alt="Arduino" src="https://img.shields.io/badge/Arduino-00878F?style=for-the-badge&logo=arduino&logoColor=white">
+  <img alt="ESP32" src="https://img.shields.io/badge/ESP32-E7352C?style=for-the-badge&logo=espressif&logoColor=white">
+  <img alt="C++" src="https://img.shields.io/badge/C++-00599C?style=for-the-badge&logo=cplusplus&logoColor=white">
+  <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-3FB950?style=for-the-badge">
+</p>
 
-A smart office prototype built with **Arduino and ESP32**: **RFID + fingerprint access control** for two offices, automatic cooling, a **Wi-Fi garage door** and an **ESP32-CAM security camera**. 🔌⚡
+A small smart office built with Arduino and ESP32. Doors open with a card or a finger, the cooling starts by itself, and the garage door opens from your phone.
 
-The repo also keeps the smaller builds and experiments that led up to it, like a remote-controlled car and some Wi-Fi/servo tests.
+### 🔗 [Try the live demo](https://abdullahaljubayer-101.github.io/iot-smart-office/)
 
-This is where I got to take code off the screen and make it move things in the real world.
+The demo office is simulated in your browser, so you can try the cards, the doors and the car without any hardware.
+
+![Floor plan of the simulated office with its controls below](screenshots/demo.png)
+
+## 🧰 The parts
+
+| Part | Board | What it does |
+| --- | --- | --- |
+| 🔐 **[access-control](access-control)** | Arduino Uno | Each office opens with its own card. A fingerprint opens a third lock. Unknown cards and fingers get three beeps. The cooling runs from 26 °C |
+| 🖐️ **[fingerprint-manager](fingerprint-manager)** | ESP32 | Adds, tests and deletes fingerprints |
+| 🚪 **[door-relay](door-relay)** | ESP32 | Opens and closes a door lock from the computer |
+| 🚗 **[garage-door](garage-door)** | ESP32 | A web page with Open and Close buttons |
+| 📷 **[security-camera](security-camera)** | ESP32-CAM | Live video in the browser, with a light for the dark |
+| 🏎️ **[car](car)** | Arduino Uno or Leonardo | Drives with commands sent over Bluetooth |
+| 🧪 **[experiments](experiments)** | ESP32 | Our small tests with a servo, an LED and Wi-Fi |
+
+## 🚀 Build your own
+
+**Only the demo:** download the code and open `demo/index.html` in your browser.
+
+**With the hardware:**
+
+1. In the [Arduino IDE](https://www.arduino.cc/en/software), add ESP32 board support and install these libraries: `DHT sensor library`, `MFRC522`, `Adafruit Fingerprint Sensor Library`, `ESP32Servo`.
+2. If the folder has a `wifi_settings.example.h`, copy it to `wifi_settings.h` and write your Wi-Fi name and password in it.
+3. For `access-control`, copy `cards.example.h` to `cards.h`. The Serial Monitor shows the number of every card you hold to the reader, so you can write your own in it.
+4. Open the `.ino` file, choose your board and upload.
+
+> [!NOTE]
+> Anyone on the same Wi-Fi can open the garage and camera pages. This is a learning project, so don't use it to protect a real building.
+
+<details>
+<summary>🔌 Wiring</summary>
+
+**Access control (Arduino Uno)**
+
+| Part | Pins |
+| --- | --- |
+| RFID reader (MFRC522, 3.3 V) | SDA 10, SCK 13, MOSI 11, MISO 12, RST 9 |
+| Fingerprint sensor | TX to 2, RX to 3 |
+| Office 1 lock, Office 2 lock | 4, 5 |
+| Fingerprint lock | 6 |
+| Buzzer | 7 |
+| Cooling | 8 |
+| DHT11 | A0 |
+
+**Fingerprint manager (ESP32):** sensor TX to 16, RX to 17. **Door relay (ESP32):** 15.
+
+**Garage door**
+
+<img src="garage-door/wiring.png" width="560" alt="Servo connected to pin 15 of the ESP32 and to a battery">
+
+**Car**
+
+<img src="car/wiring.png" width="560" alt="Four motors, a motor driver, an HC-05 Bluetooth module and an Arduino Leonardo">
+
+</details>
+
+## 👥 Team
+
+- **Abdullah Al Jubayer** (team leader)
+- **Tansim Zannat Ridita**
+- **Manzil Mahim**
+- **Fahad Bin Romel**
+
+## 📄 License
+
+[MIT](LICENSE). You are free to use, change and share this code.
 
 ---
 
-## 🧰 Projects
-
-### 🏢 `Team Paradox/`: smart security builds
-
-| Project | Board | What it does |
-| ------- | ----- | ------------ |
-| 🔐 **Final** | Arduino | The main access-control system. **RFID cards** unlock *Office 01* or *Office 02*, unknown cards trigger an "Access Denied" buzzer, a **fingerprint sensor** adds a second way in, and a **DHT11** turns on a cooling output when it gets ≥ 26 °C. Has *Check* and *Registration* modes. |
-| 🖐️ **DoorSecurity** | Arduino | Fingerprint tools: enroll, check, delete and wipe fingerprints, plus a relay controller (`O` = open, `C` = close) for the door lock |
-| 🚗 **GarageDoor** | ESP32 | Hosts a small web server. Visit `/open` or `/close` to move the servo-powered garage door |
-| 📷 **SecurityCamera** | ESP32-CAM | Streams live camera video over Wi-Fi |
-| 🏎️ **Car** | Arduino | A 2-motor car controlled over serial: `F` forward, `B` back, `L` left, `R` right, `T` stop |
-
-Circuit diagrams are included for the car (`Car.png`), the garage door (`GarageDoor.png`) and the RFID wiring (`rfid-wiring.png`). 🗺️
-
-### 🧪 `Main/`: experiments
-
-| Sketch | What it does |
-| ------ | ------------ |
-| **ServoController** | Type an angle in the Serial Monitor and the servo turns to it |
-| **WifiControllerSTA** | ESP32 web server with routes to turn an LED on/off and move a servo left/right |
-| **WifiControllerSAP** | Empty starter sketch for an access-point version |
-
-### 📚 `libraries/`
-
-Copies of the Arduino libraries the sketches use, so everything compiles the same way: Adafruit Fingerprint, Adafruit Motor Shield, MFRC522, FPM, DHT, ESP32Servo, AsyncTCP and ESPAsyncWebServer.
-
-## 🚀 How to use
-
-1. Install the [Arduino IDE](https://www.arduino.cc/en/software) and add **ESP32 board support** if you're using the ESP32 sketches.
-2. Copy the folders inside `libraries/` into your Arduino `libraries` folder.
-3. Open the `.ino` file you want, select your board and port, and upload.
-4. For Wi-Fi sketches, change `ssid` and `password` to your own network before uploading.
-
-## 🔩 Hardware used
-
-`Arduino` · `ESP32` · `ESP32-CAM` · `MFRC522 RFID` · `Fingerprint sensor` · `DHT11` · `Servo motors` · `Relay module` · `DC motors` · `Buzzer`
-
----
-
-Made by **Abdullah Al Jubayer** · [GitHub](https://github.com/abdullahaljubayer-101) · [Portfolio](https://abdullahaljubayer.com)
+Made by **Abdullah Al Jubayer** and team · [GitHub](https://github.com/abdullahaljubayer-101) · [Portfolio](https://abdullahaljubayer.com)
